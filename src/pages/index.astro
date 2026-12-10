@@ -1,45 +1,19 @@
 ---
 const title = 'Hello, World!';
-const subtitle = 'Your Astro site is up and running.';
+const subtitle = 'Welcome to your new Astro site.';
 ---
-<!doctype html>
+
 <html lang='en'>
   <head>
     <meta charset='UTF-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <meta name='description' content='A simple Hello World site built with Astro and Tailwind CSS' />
+    <meta name='viewport' content='width=device-width' />
     <title>Hello World</title>
   </head>
-  <body class='min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center p-6 font-sans antialiased'>
-    <main class='max-w-xl w-full text-center bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-10 sm:p-14'>
+  <body class='min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center p-6'>
+    <main class='max-w-xl w-full text-center bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl px-8 py-16'>
       <div class='text-6xl mb-6'>👋</div>
-      <h1 class='text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-4'>
-        {title}
-      </h1>
-      <p class='text-lg sm:text-xl text-white/80 mb-8'>
-        {subtitle}
-      </p>
-      <div class='flex flex-col sm:flex-row gap-3 justify-center'>
-        <a
-          href='https://docs.astro.build'
-          target='_blank'
-          rel='noopener noreferrer'
-          class='inline-block px-6 py-3 rounded-full bg-white text-indigo-700 font-semibold shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-200'
-        >
-          Read the Docs
-        </a>
-        <a
-          href='https://tailwindcss.com/docs'
-          target='_blank'
-          rel='noopener noreferrer'
-          class='inline-block px-6 py-3 rounded-full border border-white/40 text-white font-semibold hover:bg-white/10 transition-colors duration-200'
-        >
-          Tailwind CSS
-        </a>
-      </div>
-      <p class='mt-10 text-sm text-white/60'>
-        Built with Astro + Tailwind CSS
-      </p>
+      <h1 class='text-5xl sm:text-6xl font-extrabold text-white mb-4 tracking-tight'>{title}</h1>
+      <p class='text-lg sm:text-xl text-white/80'>{subtitle}</p>
     </main>
   </body>
 </html>

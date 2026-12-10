@@ -4,7 +4,7 @@ This website was automatically generated and exported from the AI Website Builde
 
 ## Original Prompt
 
-> build me hello world site
+> remove the Read the Docs and Tailwind css buttons
 
 ## How to Run
 
