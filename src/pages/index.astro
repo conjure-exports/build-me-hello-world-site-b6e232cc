@@ -1,4 +1,6 @@
 ---
+import Navbar from '../components/Navbar.astro';
+
 const initialGreeting = 'Hello, World!';
 ---
 
@@ -9,28 +11,32 @@ const initialGreeting = 'Hello, World!';
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
     <title>Hello World</title>
   </head>
-  <body class='min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center p-6 font-sans'>
-    <main class='w-full max-w-md rounded-3xl bg-white/15 backdrop-blur-lg border border-white/30 shadow-2xl p-10 text-center'>
-      <div class='mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl'>
-        👋
-      </div>
+  <body class='flex min-h-screen flex-col bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 font-sans'>
+    <Navbar />
 
-      <h1 id='greeting' class='text-4xl sm:text-5xl font-extrabold text-white tracking-tight drop-shadow'>
-        {initialGreeting}
-      </h1>
+    <div class='flex flex-1 items-center justify-center p-6'>
+      <main class='w-full max-w-md rounded-3xl bg-white/15 backdrop-blur-lg border border-white/30 shadow-2xl p-10 text-center'>
+        <div class='mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl'>
+          👋
+        </div>
 
-      <p class='mt-4 text-white/80'>
-        Welcome to your brand new Astro site, styled with Tailwind CSS.
-      </p>
+        <h1 id='greeting' class='text-4xl sm:text-5xl font-extrabold text-white tracking-tight drop-shadow'>
+          {initialGreeting}
+        </h1>
 
-      <button
-        id='greet-btn'
-        type='button'
-        class='mt-8 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-600 shadow-lg transition hover:scale-105 hover:bg-indigo-50 active:scale-95 focus:outline-none focus:ring-4 focus:ring-white/50'
-      >
-        Say hello again
-      </button>
-    </main>
+        <p class='mt-4 text-white/80'>
+          Welcome to your brand new Astro site, styled with Tailwind CSS.
+        </p>
+
+        <button
+          id='greet-btn'
+          type='button'
+          class='mt-8 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-600 shadow-lg transition hover:scale-105 hover:bg-indigo-50 active:scale-95 focus:outline-none focus:ring-4 focus:ring-white/50'
+        >
+          Say hello again
+        </button>
+      </main>
+    </div>
 
     <script>
       const greetings = [
