@@ -1,0 +1,247 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const values = [
+  {
+    icon: '🤍',
+    title: 'Warmth first',
+    text: 'Healing happens in relationships where you feel safe, respected and never judged. That comes before any technique.'
+  },
+  {
+    icon: '🔬',
+    title: 'Grounded in research',
+    text: 'I use approaches with strong evidence behind them, and I adapt them to your story rather than the other way around.'
+  },
+  {
+    icon: '🧭',
+    title: 'You lead, I guide',
+    text: 'You are the expert on your life. We set goals together and I help you find the path toward them at a pace that feels right.'
+  }
+];
+
+const journey = [
+  {
+    year: '2012',
+    title: 'Began clinical practice',
+    text: 'Started working in a community mental health clinic, supporting adults through anxiety, depression and major life changes.'
+  },
+  {
+    year: '2015',
+    title: 'Doctorate in Clinical Psychology',
+    text: 'Completed my PsyD with a focus on anxiety disorders and trauma-informed care.'
+  },
+  {
+    year: '2018',
+    title: 'Advanced EMDR training',
+    text: 'Became certified in EMDR to offer gentle, effective support for people healing from difficult experiences.'
+  },
+  {
+    year: 'Today',
+    title: 'Private practice',
+    text: 'Working with individuals and couples in person and online, in a calm space designed for honest conversation.'
+  }
+];
+
+const specialties = [
+  'Anxiety & panic',
+  'Relationship difficulties',
+  'Trauma & PTSD',
+  'Life transitions',
+  'Burnout & stress',
+  'Self-esteem',
+  'Grief & loss',
+  'Mindfulness'
+];
+
+const credentials = [
+  { icon: '🎓', text: 'PsyD, Clinical Psychology' },
+  { icon: '📜', text: 'Licensed Psychologist (Lic. #00000)' },
+  { icon: '🧠', text: 'Certified in EMDR, trained in CBT' },
+  { icon: '🤝', text: 'Member, American Psychological Association' }
+];
+---
+
+<Layout
+  title='About Maya Collins, PsyD | Licensed Psychologist'
+  description='Meet Maya Collins, PsyD, a licensed psychologist offering warm, evidence-based therapy for anxiety, relationships, trauma and life transitions.'
+>
+  <Navbar />
+
+  <main>
+    <!-- Page header -->
+    <section class='relative overflow-hidden'>
+      <div class='absolute -left-24 top-0 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl'></div>
+      <div class='absolute -right-24 top-24 h-72 w-72 rounded-full bg-clay-400/20 blur-3xl'></div>
+
+      <div class='relative mx-auto max-w-6xl px-6 pb-16 pt-14 md:pb-24 md:pt-20'>
+        <nav aria-label='Breadcrumb' class='text-xs text-sage-600'>
+          <a href='/' class='transition hover:text-clay-600'>Home</a>
+          <span class='mx-2'>/</span>
+          <span class='text-sage-800'>About</span>
+        </nav>
+
+        <div class='mt-8 grid items-center gap-14 md:grid-cols-5'>
+          <div class='md:col-span-3'>
+            <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>About me</p>
+            <h1 class='mt-3 font-serif text-4xl font-medium leading-tight text-sage-900 sm:text-5xl'>
+              Hi, I’m Maya. <span class='italic text-clay-600'>Let’s get to know each other.</span>
+            </h1>
+            <p class='mt-6 max-w-2xl text-lg leading-relaxed text-sage-700'>
+              I’m a licensed clinical psychologist with over 12 years of experience helping people feel calmer, more connected and more like themselves. Choosing a therapist is a personal decision, so here is a little about who I am and how I work.
+            </p>
+
+            <div class='mt-8 flex flex-col gap-3 sm:flex-row'>
+              <a
+                href='/#contact'
+                class='inline-flex items-center justify-center rounded-full bg-sage-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lg'
+              >
+                Book a free consultation
+              </a>
+              <a
+                href='/#services'
+                class='inline-flex items-center justify-center rounded-full border border-sage-300 px-7 py-3.5 text-sm font-semibold text-sage-800 transition hover:bg-sage-100'
+              >
+                See how I can help
+              </a>
+            </div>
+          </div>
+
+          <div class='relative mx-auto w-full max-w-xs md:col-span-2'>
+            <div class='relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sand-200 via-clay-400 to-sage-500 shadow-xl'>
+              <div class='absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/20'></div>
+              <div class='absolute -bottom-14 -left-10 h-56 w-56 rounded-full bg-sage-700/20'></div>
+              <div class='absolute inset-0 flex flex-col items-center justify-center text-center'>
+                <span class='font-serif text-7xl font-medium text-white/90'>MC</span>
+                <span class='mt-2 text-xs uppercase tracking-widest text-white/80'>Replace with your photo</span>
+              </div>
+            </div>
+            <div class='absolute -bottom-5 -left-4 rounded-2xl bg-white px-4 py-3 shadow-lg sm:-left-8'>
+              <p class='text-xs text-sage-600'>Experience</p>
+              <p class='font-serif text-lg font-medium text-sage-900'>12+ years</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My story -->
+    <section class='bg-white/60 py-20 md:py-24'>
+      <div class='mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-5'>
+        <div class='md:col-span-2'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>My story</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>Why I became a therapist</h2>
+        </div>
+        <div class='space-y-5 text-lg leading-relaxed text-sage-700 md:col-span-3'>
+          <p>
+            I have always been drawn to the moments when people feel brave enough to say what is really going on. Early in my career I saw how much relief comes from simply being understood, and how much can change once someone has the right support and tools.
+          </p>
+          <p>
+            Over the years I have worked with students, new parents, professionals, couples and people in the middle of big transitions. Every story is different, but the need is often the same: a calm space, an honest listener and a plan that actually fits real life.
+          </p>
+          <p>
+            Outside of the therapy room, you will find me hiking, tending a messy vegetable garden, or lost in a good novel. These things keep me grounded, and they shape how I think about rest, resilience and balance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class='py-20 md:py-28'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <div class='mx-auto max-w-2xl text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>What guides my work</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>My therapeutic values</h2>
+        </div>
+
+        <div class='mt-14 grid gap-6 md:grid-cols-3'>
+          {values.map((value) => (
+            <article class='rounded-3xl border border-sage-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
+              <span class='flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-100 text-2xl'>{value.icon}</span>
+              <h3 class='mt-5 font-serif text-xl font-medium text-sage-900'>{value.title}</h3>
+              <p class='mt-3 text-sm leading-relaxed text-sage-700'>{value.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey timeline -->
+    <section class='bg-sage-50 py-20 md:py-28'>
+      <div class='mx-auto max-w-4xl px-6'>
+        <div class='text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Education &amp; experience</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>My professional journey</h2>
+        </div>
+
+        <ol class='relative mt-14 space-y-8 border-l-2 border-sage-200 pl-8'>
+          {journey.map((item) => (
+            <li class='relative'>
+              <span class='absolute -left-[2.6rem] top-1 flex h-5 w-5 items-center justify-center rounded-full border-4 border-sage-50 bg-clay-500'></span>
+              <span class='inline-block rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-sage-700'>{item.year}</span>
+              <h3 class='mt-3 font-serif text-xl font-medium text-sage-900'>{item.title}</h3>
+              <p class='mt-2 text-sm leading-relaxed text-sage-700'>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Credentials & specialties -->
+    <section class='py-20 md:py-28'>
+      <div class='mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2'>
+        <div class='rounded-3xl bg-sand-100 p-8 md:p-10'>
+          <h2 class='font-serif text-2xl font-medium text-sage-900'>Credentials</h2>
+          <ul class='mt-6 space-y-3'>
+            {credentials.map((item) => (
+              <li class='flex items-center gap-4 rounded-2xl bg-white p-4 text-sm text-sage-800 shadow-sm'>
+                <span class='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-100 text-lg'>{item.icon}</span>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class='rounded-3xl bg-sage-100 p-8 md:p-10'>
+          <h2 class='font-serif text-2xl font-medium text-sage-900'>Areas of focus</h2>
+          <p class='mt-3 text-sm leading-relaxed text-sage-700'>
+            I work with adults and couples, and I am LGBTQ+ affirming. These are some of the concerns I help with most often.
+          </p>
+          <ul class='mt-6 flex flex-wrap gap-2'>
+            {specialties.map((item) => (
+              <li class='rounded-full bg-white px-4 py-2 text-sm font-medium text-sage-800 shadow-sm'>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote + CTA -->
+    <section class='px-6 pb-20 md:pb-28'>
+      <div class='mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-600 to-sage-800 px-8 py-14 text-center text-white shadow-xl md:px-16 md:py-20'>
+        <p class='mx-auto max-w-3xl font-serif text-2xl italic leading-relaxed text-white/95 sm:text-3xl'>
+          “You don’t have to have it all figured out to begin. You just have to be willing to take the first step.”
+        </p>
+        <p class='mt-6 text-sm text-sage-200'>Maya Collins, PsyD</p>
+
+        <div class='mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row'>
+          <a
+            href='/#contact'
+            class='inline-flex items-center justify-center rounded-full bg-clay-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-clay-600 hover:shadow-lg'
+          >
+            Book a free 15-minute consultation
+          </a>
+          <a
+            href='/#faq'
+            class='inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10'
+          >
+            Read common questions
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
