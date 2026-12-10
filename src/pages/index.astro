@@ -1,62 +1,374 @@
 ---
+import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 
-const initialGreeting = 'Hello, World!';
+const services = [
+  {
+    icon: '🌱',
+    title: 'Individual Therapy',
+    text: 'One-on-one sessions to work through stress, low mood, self-esteem, burnout and life transitions at your own pace.'
+  },
+  {
+    icon: '💞',
+    title: 'Couples Counseling',
+    text: 'Improve communication, rebuild trust and reconnect, whether you are navigating conflict or planning a big step together.'
+  },
+  {
+    icon: '🌊',
+    title: 'Anxiety & Panic',
+    text: 'Practical, evidence-based tools (CBT and mindfulness) to quiet racing thoughts and feel steady in your body again.'
+  },
+  {
+    icon: '🕊️',
+    title: 'Trauma & Healing',
+    text: 'Gentle, trauma-informed care including EMDR to help you process difficult experiences safely and move forward.'
+  }
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Free 15-minute consult',
+    text: 'We talk about what brings you in, answer your questions and make sure we are a good fit. No pressure, no commitment.'
+  },
+  {
+    number: '02',
+    title: 'First session',
+    text: 'We explore your story, your goals and what support looks like for you. You set the pace and the topics.'
+  },
+  {
+    number: '03',
+    title: 'Ongoing growth',
+    text: 'Weekly or bi-weekly sessions with practical tools to use between visits, and regular check-ins on your progress.'
+  }
+];
+
+const testimonials = [
+  {
+    quote: 'I walked in feeling overwhelmed and walked out feeling heard. Within a few months, my panic attacks had nearly disappeared.',
+    name: 'Alex R.',
+    role: 'Individual therapy client'
+  },
+  {
+    quote: 'Maya created a space where we could finally talk honestly. Our relationship is stronger than it has been in years.',
+    name: 'Jordan & Sam',
+    role: 'Couples counseling clients'
+  },
+  {
+    quote: 'Warm, thoughtful and never judgmental. I learned tools I still use every single day.',
+    name: 'Priya K.',
+    role: 'Anxiety support client'
+  }
+];
+
+const faqs = [
+  {
+    q: 'How do I know if therapy is right for me?',
+    a: 'If you feel stuck, overwhelmed or simply want to understand yourself better, therapy can help. You do not need to be in crisis to start. The free consultation is a low-pressure way to find out.'
+  },
+  {
+    q: 'Do you offer online sessions?',
+    a: 'Yes. I offer secure video sessions for clients anywhere in the state, as well as in-person sessions at my office.'
+  },
+  {
+    q: 'What are your fees and do you accept insurance?',
+    a: 'Sessions are 50 minutes. I am in-network with several major insurance providers and can provide a superbill for out-of-network reimbursement. A limited number of sliding-scale spots are available.'
+  },
+  {
+    q: 'Is what I share confidential?',
+    a: 'Yes. Your privacy is protected by law and professional ethics. There are only a few legal exceptions, which we will review together in your first session.'
+  },
+  {
+    q: 'How long will I need to be in therapy?',
+    a: 'It depends on your goals. Some people feel relief in 8 to 12 sessions, while others prefer longer-term support. We will review your progress regularly together.'
+  }
+];
 ---
 
-<!doctype html>
-<html lang='en'>
-  <head>
-    <meta charset='UTF-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <title>Hello World</title>
-  </head>
-  <body class='flex min-h-screen flex-col bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 font-sans'>
-    <Navbar />
+<Layout title='Maya Collins, PsyD | Therapy for Anxiety, Relationships & Growth'>
+  <Navbar />
 
-    <div class='flex flex-1 items-center justify-center p-6'>
-      <main class='w-full max-w-md rounded-3xl bg-white/15 backdrop-blur-lg border border-white/30 shadow-2xl p-10 text-center'>
-        <div class='mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl'>
-          👋
+  <main>
+    <!-- Hero -->
+    <section id='home' class='relative overflow-hidden scroll-mt-24'>
+      <div class='mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-12 md:grid-cols-2 md:pb-28 md:pt-20'>
+        <div>
+          <span class='inline-flex items-center gap-2 rounded-full bg-sage-100 px-4 py-1.5 text-xs font-medium text-sage-700'>
+            <span class='h-2 w-2 rounded-full bg-sage-500'></span>
+            Now accepting new clients · In-person &amp; online
+          </span>
+
+          <h1 class='mt-6 font-serif text-4xl font-medium leading-tight text-sage-900 sm:text-5xl lg:text-6xl'>
+            A calmer mind starts with a <span class='italic text-clay-600'>safe conversation.</span>
+          </h1>
+
+          <p class='mt-6 max-w-xl text-lg leading-relaxed text-sage-700'>
+            I help adults and couples move through anxiety, stress and difficult relationships with warm, evidence-based therapy that meets you exactly where you are.
+          </p>
+
+          <div class='mt-8 flex flex-col gap-3 sm:flex-row'>
+            <a
+              href='#contact'
+              class='inline-flex items-center justify-center rounded-full bg-sage-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lg'
+            >
+              Book a free consultation
+            </a>
+            <a
+              href='#services'
+              class='inline-flex items-center justify-center rounded-full border border-sage-300 px-7 py-3.5 text-sm font-semibold text-sage-800 transition hover:bg-sage-100'
+            >
+              Explore services
+            </a>
+          </div>
+
+          <dl class='mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-sage-200 pt-6'>
+            <div>
+              <dt class='sr-only'>Years of experience</dt>
+              <dd class='font-serif text-3xl font-medium text-sage-900'>12+</dd>
+              <p class='text-xs text-sage-600'>Years of practice</p>
+            </div>
+            <div>
+              <dt class='sr-only'>Clients supported</dt>
+              <dd class='font-serif text-3xl font-medium text-sage-900'>800+</dd>
+              <p class='text-xs text-sage-600'>Clients supported</p>
+            </div>
+            <div>
+              <dt class='sr-only'>Client rating</dt>
+              <dd class='font-serif text-3xl font-medium text-sage-900'>4.9</dd>
+              <p class='text-xs text-sage-600'>Average rating</p>
+            </div>
+          </dl>
         </div>
 
-        <h1 id='greeting' class='text-4xl sm:text-5xl font-extrabold text-white tracking-tight drop-shadow'>
-          {initialGreeting}
-        </h1>
+        <div class='relative mx-auto w-full max-w-md'>
+          <div class='absolute -left-8 -top-8 h-44 w-44 rounded-full bg-clay-400/30 blur-2xl'></div>
+          <div class='absolute -bottom-10 -right-6 h-52 w-52 rounded-full bg-sage-300/60 blur-2xl'></div>
 
-        <p class='mt-4 text-white/80'>
-          Welcome to your brand new Astro site, styled with Tailwind CSS.
-        </p>
+          <div class='relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-200 via-sage-300 to-sage-500 shadow-xl'>
+            <div class='absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/20'></div>
+            <div class='absolute -bottom-16 -left-10 h-64 w-64 rounded-full bg-sage-700/20'></div>
+            <div class='absolute inset-0 flex flex-col items-center justify-center text-center'>
+              <span class='font-serif text-8xl font-medium text-white/90'>MC</span>
+              <span class='mt-2 text-xs uppercase tracking-widest text-white/80'>Replace with your photo</span>
+            </div>
+          </div>
 
-        <button
-          id='greet-btn'
-          type='button'
-          class='mt-8 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-600 shadow-lg transition hover:scale-105 hover:bg-indigo-50 active:scale-95 focus:outline-none focus:ring-4 focus:ring-white/50'
-        >
-          Say hello again
-        </button>
-      </main>
-    </div>
+          <div class='absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-lg sm:-left-10'>
+            <span class='flex h-10 w-10 items-center justify-center rounded-full bg-sage-100 text-lg'>📅</span>
+            <div>
+              <p class='text-xs text-sage-600'>Next available</p>
+              <p class='text-sm font-semibold text-sage-900'>Tuesday, 10:00 AM</p>
+            </div>
+          </div>
 
-    <script>
-      const greetings = [
-        'Hello, World!',
-        'Hola, Mundo!',
-        'Bonjour, le monde!',
-        'Hallo, Welt!',
-        'Ciao, Mondo!',
-        'Olá, Mundo!',
-        'こんにちは世界!'
-      ];
+          <div class='absolute -right-2 top-8 rounded-2xl bg-white px-4 py-3 shadow-lg sm:-right-8'>
+            <p class='font-serif text-sm italic text-sage-800'>You are not alone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      let index = 0;
-      const heading = document.getElementById('greeting');
-      const button = document.getElementById('greet-btn');
+    <!-- Trust bar -->
+    <section class='border-y border-sage-100 bg-white/60'>
+      <div class='mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm font-medium text-sage-600'>
+        <span>✓ Licensed Clinical Psychologist</span>
+        <span>✓ Insurance accepted</span>
+        <span>✓ LGBTQ+ affirming</span>
+        <span>✓ Secure telehealth</span>
+      </div>
+    </section>
 
-      button?.addEventListener('click', () => {
-        index = (index + 1) % greetings.length;
-        if (heading) heading.textContent = greetings[index];
-      });
-    </script>
-  </body>
-</html>
+    <!-- About -->
+    <section id='about' class='scroll-mt-24 py-20 md:py-28'>
+      <div class='mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-5'>
+        <div class='md:col-span-2'>
+          <div class='relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full bg-gradient-to-br from-sand-200 to-clay-400 shadow-lg'>
+            <div class='absolute inset-6 rounded-full border border-white/50'></div>
+            <div class='absolute inset-0 flex items-center justify-center'>
+              <span class='font-serif text-7xl text-white/90'>🌿</span>
+            </div>
+          </div>
+        </div>
+
+        <div class='md:col-span-3'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>About me</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>
+            Hi, I’m Maya. I’m glad you’re here.
+          </h2>
+          <p class='mt-5 text-lg leading-relaxed text-sage-700'>
+            Reaching out for help takes courage. For over 12 years, I have supported people through anxiety, grief, relationship challenges and major life changes. My approach is warm, collaborative and grounded in research, and always tailored to the person in front of me.
+          </p>
+          <p class='mt-4 leading-relaxed text-sage-700'>
+            I believe therapy works best when you feel safe, respected and understood. Together we will build insight, practical skills and the confidence to create the life you want.
+          </p>
+
+          <ul class='mt-8 grid gap-3 text-sm text-sage-800 sm:grid-cols-2'>
+            <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>🎓</span> PsyD, Clinical Psychology</li>
+            <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>📜</span> Licensed in your state (Lic. #00000)</li>
+            <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>🧠</span> Trained in CBT, EMDR &amp; mindfulness</li>
+            <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>🤝</span> Member, American Psychological Association</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id='services' class='scroll-mt-24 bg-sage-50 py-20 md:py-28'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <div class='mx-auto max-w-2xl text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>How I can help</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>Support for what you’re carrying</h2>
+          <p class='mt-4 text-sage-700'>Every person’s path is different. These are the areas where I work most often.</p>
+        </div>
+
+        <div class='mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
+          {services.map((service) => (
+            <article class='group rounded-3xl border border-sage-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
+              <span class='flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-100 text-2xl transition group-hover:bg-sand-200'>
+                {service.icon}
+              </span>
+              <h3 class='mt-5 font-serif text-xl font-medium text-sage-900'>{service.title}</h3>
+              <p class='mt-3 text-sm leading-relaxed text-sage-700'>{service.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id='approach' class='scroll-mt-24 py-20 md:py-28'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <div class='mx-auto max-w-2xl text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>What to expect</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>Getting started is simple</h2>
+        </div>
+
+        <ol class='mt-14 grid gap-8 md:grid-cols-3'>
+          {steps.map((step) => (
+            <li class='relative rounded-3xl bg-sand-100 p-8'>
+              <span class='font-serif text-5xl font-medium text-clay-400'>{step.number}</span>
+              <h3 class='mt-4 font-serif text-xl font-medium text-sage-900'>{step.title}</h3>
+              <p class='mt-3 text-sm leading-relaxed text-sage-700'>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id='testimonials' class='scroll-mt-24 bg-sage-700 py-20 text-white md:py-28'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <div class='mx-auto max-w-2xl text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-sand-300'>Kind words</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium sm:text-4xl'>What clients say</h2>
+        </div>
+
+        <div class='mt-14 grid gap-6 md:grid-cols-3'>
+          {testimonials.map((item) => (
+            <figure class='flex flex-col justify-between rounded-3xl bg-white/10 p-8 backdrop-blur'>
+              <blockquote class='font-serif text-lg leading-relaxed text-white/95'>“{item.quote}”</blockquote>
+              <figcaption class='mt-6 border-t border-white/20 pt-4'>
+                <p class='text-sm font-semibold'>{item.name}</p>
+                <p class='text-xs text-sage-200'>{item.role}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class='mt-8 text-center text-xs text-sage-300'>Testimonials are placeholder examples.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id='faq' class='scroll-mt-24 py-20 md:py-28'>
+      <div class='mx-auto max-w-3xl px-6'>
+        <div class='text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Questions</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>Frequently asked</h2>
+        </div>
+
+        <div class='mt-12 space-y-4'>
+          {faqs.map((faq) => (
+            <details class='group rounded-2xl border border-sage-100 bg-white p-6 shadow-sm open:shadow-md'>
+              <summary class='flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-sage-900'>
+                {faq.q}
+                <span class='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-100 text-sage-700 transition group-open:rotate-45'>+</span>
+              </summary>
+              <p class='mt-4 text-sm leading-relaxed text-sage-700'>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id='contact' class='scroll-mt-24 px-6 pb-20 md:pb-28'>
+      <div class='mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-600 to-sage-800 p-8 text-white shadow-xl md:grid-cols-2 md:p-14'>
+        <div>
+          <p class='text-sm font-semibold uppercase tracking-widest text-sand-300'>Take the first step</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium sm:text-4xl'>Book your free 15-minute consultation</h2>
+          <p class='mt-4 leading-relaxed text-sage-100'>
+            Tell me a little about what you’re looking for and I’ll get back to you within one business day.
+          </p>
+
+          <ul class='mt-8 space-y-4 text-sm text-sage-100'>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>📍</span> 123 Calm Street, Suite 4, Your City</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>📞</span> (555) 123-4567</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>✉️</span> hello@mayacollinstherapy.com</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>🕘</span> Mon to Thu, 9am to 6pm</li>
+          </ul>
+        </div>
+
+        <div class='rounded-3xl bg-white p-6 text-sage-900 shadow-lg sm:p-8'>
+          <form id='contact-form' class='space-y-4'>
+            <div>
+              <label for='name' class='mb-1.5 block text-sm font-medium'>Your name</label>
+              <input id='name' name='name' type='text' required placeholder='Jane Doe' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200' />
+            </div>
+            <div>
+              <label for='email' class='mb-1.5 block text-sm font-medium'>Email</label>
+              <input id='email' name='email' type='email' required placeholder='you@example.com' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200' />
+            </div>
+            <div>
+              <label for='topic' class='mb-1.5 block text-sm font-medium'>I’m interested in</label>
+              <select id='topic' name='topic' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200'>
+                <option>Individual therapy</option>
+                <option>Couples counseling</option>
+                <option>Anxiety &amp; panic</option>
+                <option>Trauma &amp; healing</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for='message' class='mb-1.5 block text-sm font-medium'>How can I help?</label>
+              <textarea id='message' name='message' rows='4' placeholder='Share as much or as little as you like.' class='w-full resize-none rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200'></textarea>
+            </div>
+            <button type='submit' class='w-full rounded-full bg-clay-500 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-clay-600 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-clay-400/40'>
+              Request consultation
+            </button>
+            <p class='text-center text-xs text-sage-600'>Your information is kept private and confidential.</p>
+          </form>
+
+          <div id='form-success' class='hidden py-10 text-center'>
+            <span class='mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-100 text-2xl'>🌿</span>
+            <h3 class='mt-4 font-serif text-2xl font-medium'>Thank you for reaching out</h3>
+            <p class='mt-2 text-sm text-sage-700'>I’ll be in touch within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+    });
+  </script>
+</Layout>
