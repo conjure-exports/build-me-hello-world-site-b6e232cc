@@ -1,0 +1,362 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const inputClass =
+  'w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm text-sage-900 outline-none transition placeholder:text-sage-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-200';
+const labelClass = 'mb-1.5 block text-sm font-medium text-sage-900';
+const pillClass =
+  'block cursor-pointer select-none rounded-full border border-sage-200 bg-sand-50 px-4 py-2 text-sm font-medium text-sage-700 transition hover:bg-sage-100 peer-checked:border-sage-600 peer-checked:bg-sage-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-sage-400';
+
+const contactMethods = ['Email', 'Phone call', 'Text message'];
+const sessionTypes = ['In-person', 'Online (video)', 'No preference'];
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+const times = ['Morning', 'Afternoon', 'Evening'];
+const concerns = [
+  'Individual therapy',
+  'Couples counseling',
+  'Anxiety & panic',
+  'Trauma & healing',
+  'Stress or burnout',
+  'Life transition',
+  'Not sure yet'
+];
+const insurers = [
+  'Aetna',
+  'Blue Cross Blue Shield',
+  'Cigna',
+  'UnitedHealthcare',
+  'Other insurance',
+  'Self-pay / no insurance',
+  'Not sure yet'
+];
+const referrals = [
+  'Search engine',
+  'Friend or family',
+  'Doctor or other provider',
+  'Psychology directory',
+  'Social media',
+  'Other'
+];
+
+const contactInfo = [
+  { icon: '📍', label: 'Office', value: '123 Calm Street, Suite 4, Your City' },
+  { icon: '📞', label: 'Phone', value: '(555) 123-4567' },
+  { icon: '✉️', label: 'Email', value: 'hello@mayacollinstherapy.com' },
+  { icon: '🕘', label: 'Hours', value: 'Mon to Thu, 9am to 6pm' }
+];
+
+const nextSteps = [
+  'I read your message personally and reply within one business day.',
+  'We schedule a free 15-minute consultation to see if we are a good fit.',
+  'If we are, we book your first full session at a time that suits you.'
+];
+---
+
+<Layout
+  title='Contact Maya Collins, PsyD | Book a Free Consultation'
+  description='Reach out to Maya Collins, PsyD to book a free 15-minute consultation. Share a few details and get a reply within one business day.'
+>
+  <Navbar />
+
+  <main>
+    <!-- Page header -->
+    <section class='relative overflow-hidden'>
+      <div class='absolute -left-24 top-0 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl'></div>
+      <div class='absolute -right-24 top-24 h-72 w-72 rounded-full bg-clay-400/20 blur-3xl'></div>
+
+      <div class='relative mx-auto max-w-6xl px-6 pb-10 pt-14 md:pb-14 md:pt-20'>
+        <nav aria-label='Breadcrumb' class='text-xs text-sage-600'>
+          <a href='/' class='transition hover:text-clay-600'>Home</a>
+          <span class='mx-2'>/</span>
+          <span class='text-sage-800'>Contact</span>
+        </nav>
+
+        <div class='mt-8 max-w-3xl'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Contact me</p>
+          <h1 class='mt-3 font-serif text-4xl font-medium leading-tight text-sage-900 sm:text-5xl'>
+            Let’s start <span class='italic text-clay-600'>a conversation.</span>
+          </h1>
+          <p class='mt-6 text-lg leading-relaxed text-sage-700'>
+            Fill in the form below and share as much as you feel comfortable with. I’ll get back to you within one business day to arrange your free 15-minute consultation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form + info -->
+    <section class='pb-20 md:pb-28'>
+      <div class='mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-5'>
+        <!-- Sidebar -->
+        <aside class='space-y-6 lg:col-span-2'>
+          <div class='rounded-3xl bg-gradient-to-br from-sage-600 to-sage-800 p-8 text-white shadow-lg'>
+            <h2 class='font-serif text-2xl font-medium'>Get in touch</h2>
+            <ul class='mt-6 space-y-5'>
+              {contactInfo.map((item) => (
+                <li class='flex items-start gap-4'>
+                  <span class='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-lg'>{item.icon}</span>
+                  <div>
+                    <p class='text-xs uppercase tracking-wider text-sage-200'>{item.label}</p>
+                    <p class='text-sm font-medium text-white'>{item.value}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class='rounded-3xl bg-sand-100 p-8'>
+            <h2 class='font-serif text-xl font-medium text-sage-900'>What happens next?</h2>
+            <ol class='mt-5 space-y-4'>
+              {nextSteps.map((step, index) => (
+                <li class='flex items-start gap-4 text-sm leading-relaxed text-sage-700'>
+                  <span class='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-clay-500 text-xs font-semibold text-white'>{index + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class='rounded-3xl border border-clay-400/40 bg-white p-6 text-sm leading-relaxed text-sage-700'>
+            <p>
+              <strong class='text-sage-900'>In crisis?</strong> This form is not monitored for emergencies. Please call or text 988 (Suicide &amp; Crisis Lifeline, US) or your local emergency number.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class='lg:col-span-3'>
+          <div class='rounded-3xl border border-sage-100 bg-white p-6 shadow-lg sm:p-10'>
+            <form id='contact-form' class='space-y-10'>
+              <!-- About you -->
+              <fieldset class='space-y-5'>
+                <legend class='font-serif text-xl font-medium text-sage-900'>1. About you</legend>
+
+                <div class='grid gap-5 sm:grid-cols-2'>
+                  <div>
+                    <label for='firstName' class={labelClass}>First name <span class='text-clay-600'>*</span></label>
+                    <input id='firstName' name='firstName' type='text' required autocomplete='given-name' placeholder='Jane' class={inputClass} />
+                  </div>
+                  <div>
+                    <label for='lastName' class={labelClass}>Last name <span class='text-clay-600'>*</span></label>
+                    <input id='lastName' name='lastName' type='text' required autocomplete='family-name' placeholder='Doe' class={inputClass} />
+                  </div>
+                </div>
+
+                <div class='grid gap-5 sm:grid-cols-2'>
+                  <div>
+                    <label for='email' class={labelClass}>Email <span class='text-clay-600'>*</span></label>
+                    <input id='email' name='email' type='email' required autocomplete='email' placeholder='you@example.com' class={inputClass} />
+                  </div>
+                  <div>
+                    <label for='phone' class={labelClass}>Phone <span class='text-clay-600'>*</span></label>
+                    <input id='phone' name='phone' type='tel' required autocomplete='tel' placeholder='(555) 000-0000' class={inputClass} />
+                  </div>
+                </div>
+
+                <div class='grid gap-5 sm:grid-cols-2'>
+                  <div>
+                    <label for='dob' class={labelClass}>Date of birth</label>
+                    <input id='dob' name='dob' type='date' class={inputClass} />
+                  </div>
+                  <div>
+                    <label for='location' class={labelClass}>City / state of residence</label>
+                    <input id='location' name='location' type='text' autocomplete='address-level2' placeholder='e.g. Portland, OR' class={inputClass} />
+                  </div>
+                </div>
+
+                <div>
+                  <p class={labelClass}>How should I reach you? <span class='text-clay-600'>*</span></p>
+                  <div class='flex flex-wrap gap-2'>
+                    {contactMethods.map((method, index) => (
+                      <label class='relative'>
+                        <input type='radio' name='contactMethod' value={method} required={index === 0} class='peer sr-only' />
+                        <span class={pillClass}>{method}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div class='rounded-2xl bg-sage-50 p-4'>
+                  <label class='flex cursor-pointer items-start gap-3 text-sm text-sage-700'>
+                    <input type='checkbox' name='voicemailOk' class='mt-0.5 h-4 w-4 rounded border-sage-300 text-sage-600 focus:ring-sage-400' />
+                    <span>It is okay to leave a detailed voicemail or text message at this number.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- What brings you in -->
+              <fieldset class='space-y-5'>
+                <legend class='font-serif text-xl font-medium text-sage-900'>2. What brings you in</legend>
+
+                <div>
+                  <label for='concern' class={labelClass}>I’m looking for help with <span class='text-clay-600'>*</span></label>
+                  <select id='concern' name='concern' required class={inputClass}>
+                    <option value=''>Select an option</option>
+                    {concerns.map((item) => <option value={item}>{item}</option>)}
+                  </select>
+                </div>
+
+                <div>
+                  <p class={labelClass}>Have you been in therapy before? <span class='text-clay-600'>*</span></p>
+                  <div class='flex flex-wrap gap-2'>
+                    <label class='relative'>
+                      <input type='radio' name='priorTherapy' value='Yes' required class='peer sr-only' />
+                      <span class={pillClass}>Yes</span>
+                    </label>
+                    <label class='relative'>
+                      <input type='radio' name='priorTherapy' value='No' class='peer sr-only' />
+                      <span class={pillClass}>No, this is my first time</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for='message' class={labelClass}>Tell me a little about what’s going on <span class='text-clay-600'>*</span></label>
+                  <textarea
+                    id='message'
+                    name='message'
+                    rows='5'
+                    required
+                    minlength='10'
+                    placeholder='Share as much or as little as you like. You can go into more detail in our first conversation.'
+                    class={`${inputClass} resize-none`}
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for='goals' class={labelClass}>What would you like to be different? (optional)</label>
+                  <textarea
+                    id='goals'
+                    name='goals'
+                    rows='3'
+                    placeholder='For example: feel less anxious, communicate better, sleep well.'
+                    class={`${inputClass} resize-none`}
+                  ></textarea>
+                </div>
+              </fieldset>
+
+              <!-- Scheduling -->
+              <fieldset class='space-y-5'>
+                <legend class='font-serif text-xl font-medium text-sage-900'>3. Scheduling &amp; payment</legend>
+
+                <div>
+                  <p class={labelClass}>Session format <span class='text-clay-600'>*</span></p>
+                  <div class='flex flex-wrap gap-2'>
+                    {sessionTypes.map((type, index) => (
+                      <label class='relative'>
+                        <input type='radio' name='sessionType' value={type} required={index === 0} class='peer sr-only' />
+                        <span class={pillClass}>{type}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p class={labelClass}>Days that usually work for you</p>
+                  <div class='flex flex-wrap gap-2'>
+                    {days.map((day) => (
+                      <label class='relative'>
+                        <input type='checkbox' name='days' value={day} class='peer sr-only' />
+                        <span class={pillClass}>{day}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p class={labelClass}>Best time of day</p>
+                  <div class='flex flex-wrap gap-2'>
+                    {times.map((time) => (
+                      <label class='relative'>
+                        <input type='checkbox' name='times' value={time} class='peer sr-only' />
+                        <span class={pillClass}>{time}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div class='grid gap-5 sm:grid-cols-2'>
+                  <div>
+                    <label for='insurance' class={labelClass}>Insurance provider</label>
+                    <select id='insurance' name='insurance' class={inputClass}>
+                      <option value=''>Select an option</option>
+                      {insurers.map((item) => <option value={item}>{item}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label for='referral' class={labelClass}>How did you hear about me?</label>
+                    <select id='referral' name='referral' class={inputClass}>
+                      <option value=''>Select an option</option>
+                      {referrals.map((item) => <option value={item}>{item}</option>)}
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Consent -->
+              <div class='space-y-4'>
+                <label class='flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-sage-700'>
+                  <input type='checkbox' name='consent' required class='mt-1 h-4 w-4 rounded border-sage-300 text-sage-600 focus:ring-sage-400' />
+                  <span>
+                    I understand this form is not for emergencies and that sending it does not create a therapist-client relationship. I agree to be contacted about my request. <span class='text-clay-600'>*</span>
+                  </span>
+                </label>
+
+                <button
+                  type='submit'
+                  class='w-full rounded-full bg-clay-500 px-6 py-4 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-clay-600 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-clay-400/40'
+                >
+                  Request my free consultation
+                </button>
+                <p class='text-center text-xs text-sage-600'>🔒 Your information is kept private and confidential. Fields marked * are required.</p>
+              </div>
+            </form>
+
+            <!-- Success state -->
+            <div id='form-success' class='hidden py-12 text-center' tabindex='-1'>
+              <span class='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 text-3xl'>🌿</span>
+              <h2 class='mt-5 font-serif text-3xl font-medium text-sage-900'>Thank you, <span id='success-name'>friend</span></h2>
+              <p class='mx-auto mt-3 max-w-md text-sage-700'>
+                Your request has been received. I’ll reach out to <strong id='success-email' class='text-sage-900'>your email</strong> within one business day to arrange your free consultation.
+              </p>
+              <div class='mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row'>
+                <a href='/' class='inline-flex items-center justify-center rounded-full bg-sage-600 px-7 py-3 text-sm font-semibold text-white transition hover:bg-sage-700'>Back to home</a>
+                <button id='form-reset' type='button' class='inline-flex items-center justify-center rounded-full border border-sage-300 px-7 py-3 text-sm font-semibold text-sage-800 transition hover:bg-sage-100'>Send another message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const success = document.getElementById('form-success');
+    const nameEl = document.getElementById('success-name');
+    const emailEl = document.getElementById('success-email');
+    const resetBtn = document.getElementById('form-reset');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+
+      if (nameEl) nameEl.textContent = String(data.get('firstName') || 'friend');
+      if (emailEl) emailEl.textContent = String(data.get('email') || 'your email');
+
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+      success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form?.reset();
+      success?.classList.add('hidden');
+      form?.classList.remove('hidden');
+      form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</Layout>
