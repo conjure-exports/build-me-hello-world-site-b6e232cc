@@ -109,7 +109,7 @@ const faqs = [
 
           <div class='mt-8 flex flex-col gap-3 sm:flex-row'>
             <a
-              href='/contact'
+              href='#contact'
               class='inline-flex items-center justify-center rounded-full bg-sage-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lg'
             >
               Book a free consultation
@@ -209,10 +209,6 @@ const faqs = [
             <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>🧠</span> Trained in CBT, EMDR &amp; mindfulness</li>
             <li class='flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm'><span>🤝</span> Member, American Psychological Association</li>
           </ul>
-
-          <a href='/about' class='mt-8 inline-flex items-center gap-2 text-sm font-semibold text-clay-600 transition hover:text-clay-500'>
-            Read my full story <span aria-hidden='true'>→</span>
-          </a>
         </div>
       </div>
     </section>
@@ -305,38 +301,74 @@ const faqs = [
       </div>
     </section>
 
-    <!-- Contact CTA -->
+    <!-- Contact -->
     <section id='contact' class='scroll-mt-24 px-6 pb-20 md:pb-28'>
-      <div class='mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-600 to-sage-800 px-8 py-14 text-center text-white shadow-xl md:px-16 md:py-20'>
-        <p class='text-sm font-semibold uppercase tracking-widest text-sand-300'>Take the first step</p>
-        <h2 class='mx-auto mt-3 max-w-2xl font-serif text-3xl font-medium sm:text-4xl'>Book your free 15-minute consultation</h2>
-        <p class='mx-auto mt-4 max-w-xl leading-relaxed text-sage-100'>
-          Tell me a little about what you’re looking for and I’ll get back to you within one business day.
-        </p>
+      <div class='mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-600 to-sage-800 p-8 text-white shadow-xl md:grid-cols-2 md:p-14'>
+        <div>
+          <p class='text-sm font-semibold uppercase tracking-widest text-sand-300'>Take the first step</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium sm:text-4xl'>Book your free 15-minute consultation</h2>
+          <p class='mt-4 leading-relaxed text-sage-100'>
+            Tell me a little about what you’re looking for and I’ll get back to you within one business day.
+          </p>
 
-        <div class='mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row'>
-          <a
-            href='/contact'
-            class='inline-flex items-center justify-center rounded-full bg-clay-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-clay-600 hover:shadow-lg'
-          >
-            Contact me
-          </a>
-          <a
-            href='/about'
-            class='inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10'
-          >
-            Learn more about me
-          </a>
+          <ul class='mt-8 space-y-4 text-sm text-sage-100'>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>📍</span> 123 Calm Street, Suite 4, Your City</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>📞</span> (555) 123-4567</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>✉️</span> hello@mayacollinstherapy.com</li>
+            <li class='flex items-center gap-3'><span class='flex h-9 w-9 items-center justify-center rounded-full bg-white/15'>🕘</span> Mon to Thu, 9am to 6pm</li>
+          </ul>
         </div>
 
-        <ul class='mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-sage-100'>
-          <li>📞 (555) 123-4567</li>
-          <li>✉️ hello@mayacollinstherapy.com</li>
-          <li>🕘 Mon to Thu, 9am to 6pm</li>
-        </ul>
+        <div class='rounded-3xl bg-white p-6 text-sage-900 shadow-lg sm:p-8'>
+          <form id='contact-form' class='space-y-4'>
+            <div>
+              <label for='name' class='mb-1.5 block text-sm font-medium'>Your name</label>
+              <input id='name' name='name' type='text' required placeholder='Jane Doe' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200' />
+            </div>
+            <div>
+              <label for='email' class='mb-1.5 block text-sm font-medium'>Email</label>
+              <input id='email' name='email' type='email' required placeholder='you@example.com' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200' />
+            </div>
+            <div>
+              <label for='topic' class='mb-1.5 block text-sm font-medium'>I’m interested in</label>
+              <select id='topic' name='topic' class='w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200'>
+                <option>Individual therapy</option>
+                <option>Couples counseling</option>
+                <option>Anxiety &amp; panic</option>
+                <option>Trauma &amp; healing</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for='message' class='mb-1.5 block text-sm font-medium'>How can I help?</label>
+              <textarea id='message' name='message' rows='4' placeholder='Share as much or as little as you like.' class='w-full resize-none rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200'></textarea>
+            </div>
+            <button type='submit' class='w-full rounded-full bg-clay-500 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-clay-600 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-clay-400/40'>
+              Request consultation
+            </button>
+            <p class='text-center text-xs text-sage-600'>Your information is kept private and confidential.</p>
+          </form>
+
+          <div id='form-success' class='hidden py-10 text-center'>
+            <span class='mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-100 text-2xl'>🌿</span>
+            <h3 class='mt-4 font-serif text-2xl font-medium'>Thank you for reaching out</h3>
+            <p class='mt-2 text-sm text-sage-700'>I’ll be in touch within one business day.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <Footer />
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+    });
+  </script>
 </Layout>
