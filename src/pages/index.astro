@@ -1,19 +1,47 @@
 ---
-const title = 'Hello, World!';
-const subtitle = 'Welcome to your new Astro site.';
+const greeting = 'Hello, World!';
 ---
 
+<!doctype html>
 <html lang='en'>
   <head>
     <meta charset='UTF-8' />
-    <meta name='viewport' content='width=device-width' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
     <title>Hello World</title>
   </head>
-  <body class='min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center p-6'>
-    <main class='max-w-xl w-full text-center bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl px-8 py-16'>
-      <div class='text-6xl mb-6'>👋</div>
-      <h1 class='text-5xl sm:text-6xl font-extrabold text-white mb-4 tracking-tight'>{title}</h1>
-      <p class='text-lg sm:text-xl text-white/80'>{subtitle}</p>
+  <body class='min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center p-6 font-sans'>
+    <main class='bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl px-10 py-14 text-center max-w-xl w-full'>
+      <p class='text-sm uppercase tracking-widest text-white/70 mb-4'>Welcome to Astro</p>
+      <h1 id='greeting' class='text-5xl sm:text-6xl font-extrabold text-white mb-6 transition-opacity duration-200'>{greeting}</h1>
+      <p class='text-white/80 mb-8'>This is a simple Hello World page built with Astro and Tailwind CSS.</p>
+      <button id='btn' class='inline-flex items-center gap-2 bg-white text-purple-700 font-semibold px-6 py-3 rounded-full shadow-lg hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-200'>
+        Say hello differently 👋
+      </button>
     </main>
+
+    <script>
+      const greetings = [
+        'Hello, World!',
+        '¡Hola, Mundo!',
+        'Bonjour, le monde!',
+        'Hallo, Welt!',
+        'Ciao, Mondo!',
+        'こんにちは世界!',
+        'Olá, Mundo!'
+      ];
+      let index = 0;
+      const heading = document.getElementById('greeting');
+      const button = document.getElementById('btn');
+
+      button?.addEventListener('click', () => {
+        if (!heading) return;
+        heading.style.opacity = '0';
+        setTimeout(() => {
+          index = (index + 1) % greetings.length;
+          heading.textContent = greetings[index];
+          heading.style.opacity = '1';
+        }, 200);
+      });
+    </script>
   </body>
 </html>
