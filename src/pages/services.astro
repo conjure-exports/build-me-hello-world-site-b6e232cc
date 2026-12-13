@@ -1,0 +1,350 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const services = [
+  {
+    id: 'individual',
+    icon: '🌱',
+    title: 'Individual Therapy',
+    tagline: 'A space that is entirely yours',
+    summary: 'One-on-one sessions to work through stress, low mood, self-esteem, burnout and life transitions at your own pace.',
+    duration: '50 minutes',
+    format: 'In-person or online',
+    frequency: 'Weekly or bi-weekly',
+    steps: [
+      { title: 'We check in', text: 'Each session starts with how you have been since we last met: wins, struggles and anything on your mind.' },
+      { title: 'We explore together', text: 'We look at the thoughts, feelings and patterns behind what you are experiencing, using approaches such as CBT and mindfulness.' },
+      { title: 'We build tools', text: 'You learn practical skills, like reframing, grounding and boundary setting, that fit your real life.' },
+      { title: 'We plan ahead', text: 'We close with a small step to try before next time, and review your progress regularly against your goals.' }
+    ],
+    topics: ['Stress & burnout', 'Low mood', 'Self-esteem', 'Life transitions', 'Grief & loss', 'Perfectionism'],
+    outcomes: ['More clarity about what you want', 'Healthier ways of handling hard days', 'A kinder inner voice']
+  },
+  {
+    id: 'couples',
+    icon: '💞',
+    title: 'Couples Counseling',
+    tagline: 'Reconnect, communicate, rebuild trust',
+    summary: 'Improve communication, repair after conflict and reconnect, whether you are in a rough patch or planning a big step together.',
+    duration: '60 to 75 minutes',
+    format: 'In-person or online',
+    frequency: 'Weekly or bi-weekly',
+    steps: [
+      { title: 'Joint intake', text: 'We meet together to hear both perspectives and understand what each of you hopes will change.' },
+      { title: 'Individual check-ins', text: 'Each partner has a short one-on-one conversation so everyone feels heard and safe to share.' },
+      { title: 'Understanding the cycle', text: 'We map the patterns that keep repeating, such as criticism, withdrawal and misunderstandings, and name what is underneath.' },
+      { title: 'Practice new ways', text: 'In session, you try new ways of talking and listening, with coaching in the moment and exercises for home.' }
+    ],
+    topics: ['Communication', 'Trust & repair', 'Intimacy', 'Parenting stress', 'Big decisions', 'Pre-commitment'],
+    outcomes: ['Calmer conversations', 'Feeling like a team again', 'Clear tools for handling conflict']
+  },
+  {
+    id: 'anxiety',
+    icon: '🌊',
+    title: 'Anxiety & Panic',
+    tagline: 'Quiet the noise, steady the body',
+    summary: 'Practical, evidence-based tools to calm racing thoughts, ease worry and feel safe in your own body again.',
+    duration: '50 minutes',
+    format: 'In-person or online',
+    frequency: 'Weekly, typically 8 to 16 sessions',
+    steps: [
+      { title: 'Map your anxiety', text: 'We learn how anxiety shows up for you: triggers, thoughts, physical sensations and what you tend to avoid.' },
+      { title: 'Learn to calm the body', text: 'You practice breathing, grounding and mindfulness skills that settle the nervous system quickly.' },
+      { title: 'Challenge the worry', text: 'Using CBT, we test anxious predictions and build more balanced ways of seeing situations.' },
+      { title: 'Face fears gradually', text: 'At a pace you control, we take small steps toward the things you have been avoiding until they feel manageable.' }
+    ],
+    topics: ['Panic attacks', 'Generalized worry', 'Social anxiety', 'Health anxiety', 'Sleep trouble', 'Work pressure'],
+    outcomes: ['Fewer and milder panic episodes', 'A toolkit you can use anywhere', 'More confidence in situations you avoided']
+  },
+  {
+    id: 'trauma',
+    icon: '🕊️',
+    title: 'Trauma & Healing',
+    tagline: 'Process the past at a safe pace',
+    summary: 'Gentle, trauma-informed care, including EMDR, to help you work through difficult experiences without being overwhelmed.',
+    duration: '50 to 90 minutes',
+    format: 'Primarily in-person',
+    frequency: 'Weekly',
+    steps: [
+      { title: 'Build safety first', text: 'Before any deep work, we focus on stability: grounding skills, support and a shared understanding of your limits.' },
+      { title: 'Prepare together', text: 'We choose what to work on and in what order. You are always in control, and we can pause at any time.' },
+      { title: 'Process with EMDR', text: 'Using guided bilateral stimulation, we help your brain reprocess memories so they lose their emotional charge.' },
+      { title: 'Integrate and move forward', text: 'We strengthen new beliefs about yourself and make space for life after the hard experience.' }
+    ],
+    topics: ['PTSD', 'Childhood experiences', 'Accidents & loss', 'Relationship trauma', 'Medical trauma', 'Complex stress'],
+    outcomes: ['Memories that feel less intense', 'Better sleep and steadier mood', 'A renewed sense of safety and trust']
+  }
+];
+---
+
+<Layout
+  title='Services | Maya Collins, PsyD'
+  description='Explore individual therapy, couples counseling, anxiety and panic support, and trauma healing with EMDR, and see what happens in each type of session.'
+>
+  <Navbar />
+
+  <main>
+    <!-- Page header + overview -->
+    <section class='relative overflow-hidden'>
+      <div class='absolute -left-24 top-0 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl'></div>
+      <div class='absolute -right-24 top-24 h-72 w-72 rounded-full bg-clay-400/20 blur-3xl'></div>
+
+      <div class='relative mx-auto max-w-6xl px-6 pb-16 pt-14 md:pb-24 md:pt-20'>
+        <nav aria-label='Breadcrumb' class='text-xs text-sage-600'>
+          <a href='/' class='transition hover:text-clay-600'>Home</a>
+          <span class='mx-2'>/</span>
+          <span class='text-sage-800'>Services</span>
+        </nav>
+
+        <div class='mt-8 max-w-3xl'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Services</p>
+          <h1 class='mt-3 font-serif text-4xl font-medium leading-tight text-sage-900 sm:text-5xl'>
+            Support that fits <span class='italic text-clay-600'>where you are.</span>
+          </h1>
+          <p class='mt-6 text-lg leading-relaxed text-sage-700'>
+            Every person and every relationship is different. Here are the ways we can work together, and exactly what to expect in each. Pick one to jump straight to the details, or scroll down to read them all.
+          </p>
+        </div>
+
+        <div class='mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4'>
+          {services.map((service, index) => (
+            <a
+              href={`#${service.id}`}
+              class='group flex flex-col rounded-3xl border border-sage-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'
+            >
+              <div class='flex items-center justify-between'>
+                <span class='flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-100 text-2xl transition group-hover:bg-sand-200'>{service.icon}</span>
+                <span class='font-serif text-sm text-clay-400'>0{index + 1}</span>
+              </div>
+              <h2 class='mt-5 font-serif text-xl font-medium text-sage-900'>{service.title}</h2>
+              <p class='mt-2 text-sm leading-relaxed text-sage-700'>{service.summary}</p>
+              <span class='mt-5 inline-flex items-center gap-1 pt-1 text-sm font-semibold text-sage-700 transition group-hover:text-clay-600'>
+                See what happens
+                <span aria-hidden='true' class='transition group-hover:translate-y-0.5'>↓</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed sections -->
+    <section class='bg-sage-50 py-16 md:py-24'>
+      <div class='mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12'>
+        <!-- Sticky side nav -->
+        <aside class='hidden lg:col-span-3 lg:block'>
+          <div class='sticky top-28'>
+            <p class='text-xs font-semibold uppercase tracking-widest text-sage-600'>On this page</p>
+            <ul class='mt-4 space-y-1 border-l-2 border-sage-200'>
+              {services.map((service) => (
+                <li>
+                  <a
+                    href={`#${service.id}`}
+                    data-spy-link={service.id}
+                    data-active='false'
+                    class='-ml-0.5 block border-l-2 border-transparent py-2 pl-4 text-sm font-medium text-sage-600 transition hover:text-clay-600 data-[active=true]:border-clay-500 data-[active=true]:text-clay-600'
+                  >
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div class='mt-8 rounded-2xl bg-white p-5 shadow-sm'>
+              <p class='font-serif text-base font-medium text-sage-900'>Not sure which fits?</p>
+              <p class='mt-2 text-xs leading-relaxed text-sage-700'>Book a free 15-minute consultation and we will find the right starting point together.</p>
+              <a href='/#contact' class='mt-4 inline-flex rounded-full bg-sage-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-sage-700'>Book a consultation</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Service articles -->
+        <div class='space-y-12 lg:col-span-9'>
+          {services.map((service, index) => (
+            <article
+              id={service.id}
+              data-spy-section
+              class='scroll-mt-28 overflow-hidden rounded-[2rem] border border-sage-100 bg-white shadow-sm'
+            >
+              <header class='bg-gradient-to-br from-sage-600 to-sage-800 p-8 text-white md:p-10'>
+                <div class='flex items-start justify-between gap-4'>
+                  <span class='flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-3xl'>{service.icon}</span>
+                  <span class='font-serif text-4xl text-white/30'>0{index + 1}</span>
+                </div>
+                <h2 class='mt-5 font-serif text-3xl font-medium sm:text-4xl'>{service.title}</h2>
+                <p class='mt-2 font-serif text-lg italic text-sand-200'>{service.tagline}</p>
+                <p class='mt-4 max-w-2xl leading-relaxed text-sage-100'>{service.summary}</p>
+              </header>
+
+              <div class='space-y-10 p-8 md:p-10'>
+                <!-- Quick facts -->
+                <dl data-reveal class='grid gap-4 transition duration-700 sm:grid-cols-3'>
+                  <div class='rounded-2xl bg-sand-100 p-4'>
+                    <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>Session length</dt>
+                    <dd class='mt-1 text-sm font-medium text-sage-900'>{service.duration}</dd>
+                  </div>
+                  <div class='rounded-2xl bg-sand-100 p-4'>
+                    <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>Format</dt>
+                    <dd class='mt-1 text-sm font-medium text-sage-900'>{service.format}</dd>
+                  </div>
+                  <div class='rounded-2xl bg-sand-100 p-4'>
+                    <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>Frequency</dt>
+                    <dd class='mt-1 text-sm font-medium text-sage-900'>{service.frequency}</dd>
+                  </div>
+                </dl>
+
+                <!-- What happens -->
+                <div>
+                  <h3 class='font-serif text-2xl font-medium text-sage-900'>What happens in your sessions</h3>
+                  <ol class='relative mt-6 space-y-6 border-l-2 border-sage-200 pl-8'>
+                    {service.steps.map((step, stepIndex) => (
+                      <li data-reveal class='relative transition duration-700'>
+                        <span class='absolute -left-[2.8rem] top-0 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-clay-500 text-xs font-semibold text-white'>{stepIndex + 1}</span>
+                        <h4 class='font-serif text-lg font-medium text-sage-900'>{step.title}</h4>
+                        <p class='mt-1 text-sm leading-relaxed text-sage-700'>{step.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <!-- Topics and outcomes -->
+                <div data-reveal class='grid gap-6 transition duration-700 md:grid-cols-2'>
+                  <div class='rounded-2xl bg-sage-50 p-6'>
+                    <h3 class='font-serif text-lg font-medium text-sage-900'>What we may work on</h3>
+                    <ul class='mt-4 flex flex-wrap gap-2'>
+                      {service.topics.map((topic) => (
+                        <li class='rounded-full bg-white px-3 py-1.5 text-xs font-medium text-sage-800 shadow-sm'>{topic}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class='rounded-2xl bg-sand-100 p-6'>
+                    <h3 class='font-serif text-lg font-medium text-sage-900'>What you may notice</h3>
+                    <ul class='mt-4 space-y-2'>
+                      {service.outcomes.map((outcome) => (
+                        <li class='flex items-start gap-2 text-sm text-sage-800'>
+                          <span class='mt-0.5 text-clay-500'>✓</span>
+                          {outcome}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class='flex flex-col items-start justify-between gap-4 border-t border-sage-100 pt-6 sm:flex-row sm:items-center'>
+                  <p class='text-sm text-sage-700'>Interested in {service.title.toLowerCase()}?</p>
+                  <a
+                    href='/#contact'
+                    class='inline-flex items-center justify-center rounded-full bg-sage-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lg'
+                  >
+                    Book a free consultation
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Fees and insurance -->
+    <section class='py-20 md:py-24'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <div class='mx-auto max-w-2xl text-center'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Practical details</p>
+          <h2 class='mt-3 font-serif text-3xl font-medium text-sage-900 sm:text-4xl'>Fees, insurance and access</h2>
+        </div>
+
+        <div class='mt-12 grid gap-6 md:grid-cols-3'>
+          <div class='rounded-3xl border border-sage-100 bg-white p-7 shadow-sm'>
+            <span class='flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-xl'>💳</span>
+            <h3 class='mt-4 font-serif text-lg font-medium text-sage-900'>Insurance</h3>
+            <p class='mt-2 text-sm leading-relaxed text-sage-700'>In-network with several major providers. I can also give you a superbill for out-of-network reimbursement.</p>
+          </div>
+          <div class='rounded-3xl border border-sage-100 bg-white p-7 shadow-sm'>
+            <span class='flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-xl'>🤲</span>
+            <h3 class='mt-4 font-serif text-lg font-medium text-sage-900'>Sliding scale</h3>
+            <p class='mt-2 text-sm leading-relaxed text-sage-700'>A limited number of reduced-fee spots are available. Just ask during your consultation.</p>
+          </div>
+          <div class='rounded-3xl border border-sage-100 bg-white p-7 shadow-sm'>
+            <span class='flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-xl'>💻</span>
+            <h3 class='mt-4 font-serif text-lg font-medium text-sage-900'>Online sessions</h3>
+            <p class='mt-2 text-sm leading-relaxed text-sage-700'>Secure video sessions are available for clients anywhere in the state, from the comfort of home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class='px-6 pb-20 md:pb-28'>
+      <div class='mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage-600 to-sage-800 px-8 py-14 text-center text-white shadow-xl md:px-16 md:py-20'>
+        <h2 class='font-serif text-3xl font-medium sm:text-4xl'>Ready to take the first step?</h2>
+        <p class='mx-auto mt-4 max-w-xl leading-relaxed text-sage-100'>
+          Book a free 15-minute consultation. We will talk about what you need and decide together which kind of support is right.
+        </p>
+        <div class='mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row'>
+          <a
+            href='/#contact'
+            class='inline-flex items-center justify-center rounded-full bg-clay-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-clay-600 hover:shadow-lg'
+          >
+            Book a consultation
+          </a>
+          <a
+            href='/about'
+            class='inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10'
+          >
+            Learn about Maya
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    // Highlight the current service in the side nav while scrolling
+    const links = document.querySelectorAll('[data-spy-link]');
+    const sections = document.querySelectorAll('[data-spy-section]');
+
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        link.setAttribute('data-active', String(link.getAttribute('data-spy-link') === id));
+      });
+    };
+
+    if (sections.length) {
+      setActive(sections[0].id);
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px' }
+      );
+      sections.forEach((section) => spy.observe(section));
+    }
+
+    // Fade content in as it scrolls into view
+    const reveals = document.querySelectorAll('[data-reveal]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      reveals.forEach((el) => el.classList.add('opacity-0', 'translate-y-6'));
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('opacity-0', 'translate-y-6');
+              reveal.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+      );
+      reveals.forEach((el) => reveal.observe(el));
+    }
+  </script>
+</Layout>
