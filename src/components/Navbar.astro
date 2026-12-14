@@ -40,8 +40,12 @@ const isActive = (href: string) => href === currentPath;
     </ul>
 
     <a
-      href='/#contact'
-      class='hidden rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sage-700 hover:shadow-md md:inline-flex'
+      href='/book'
+      aria-current={currentPath === '/book' ? 'page' : undefined}
+      class:list={[
+        'hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:shadow-md md:inline-flex',
+        currentPath === '/book' ? 'bg-clay-600' : 'bg-sage-600 hover:bg-sage-700'
+      ]}
     >
       Book a consultation
     </a>
@@ -80,7 +84,7 @@ const isActive = (href: string) => href === currentPath;
         </li>
       ))}
       <li>
-        <a href='/#contact' class='mt-2 block rounded-xl bg-sage-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-sage-700'>
+        <a href='/book' class='mt-2 block rounded-xl bg-sage-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-sage-700'>
           Book a consultation
         </a>
       </li>

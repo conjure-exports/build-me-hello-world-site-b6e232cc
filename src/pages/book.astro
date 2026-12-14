@@ -1,0 +1,419 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const types = [
+  { value: 'Individual therapy', icon: '🌱' },
+  { value: 'Couples counseling', icon: '💞' },
+  { value: 'Anxiety & panic', icon: '🌊' },
+  { value: 'Trauma & healing', icon: '🕊️' },
+  { value: 'Not sure yet', icon: '🤔' }
+];
+
+const formats = [
+  { value: 'Video call', icon: '💻', note: 'Secure link sent by email' },
+  { value: 'Phone call', icon: '📞', note: 'I will call you' },
+  { value: 'In person', icon: '📍', note: '123 Calm Street, Suite 4' }
+];
+
+const field = 'w-full rounded-xl border border-sage-200 bg-sand-50 px-4 py-3 text-sm outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200';
+const card = 'flex items-center gap-3 rounded-2xl border border-sage-200 bg-white p-4 text-sm font-medium text-sage-800 transition hover:border-sage-400 peer-checked:border-clay-500 peer-checked:bg-clay-400/10 peer-focus-visible:ring-2 peer-focus-visible:ring-sage-400';
+---
+
+<Layout
+  title='Book a Consultation | Maya Collins, PsyD'
+  description='Book a free 15-minute consultation with Maya Collins, PsyD. Choose a time that suits you, in person, by video or by phone.'
+>
+  <Navbar />
+
+  <main>
+    <!-- Header -->
+    <section class='relative overflow-hidden'>
+      <div class='absolute -left-24 top-0 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl'></div>
+      <div class='absolute -right-24 top-24 h-72 w-72 rounded-full bg-clay-400/20 blur-3xl'></div>
+
+      <div class='relative mx-auto max-w-6xl px-6 pb-10 pt-14 md:pt-20'>
+        <nav aria-label='Breadcrumb' class='text-xs text-sage-600'>
+          <a href='/' class='transition hover:text-clay-600'>Home</a>
+          <span class='mx-2'>/</span>
+          <span class='text-sage-800'>Book a consultation</span>
+        </nav>
+
+        <div class='mt-8 max-w-3xl'>
+          <p class='text-sm font-semibold uppercase tracking-widest text-clay-600'>Take the first step</p>
+          <h1 class='mt-3 font-serif text-4xl font-medium leading-tight text-sage-900 sm:text-5xl'>
+            Book your free <span class='italic text-clay-600'>consultation.</span>
+          </h1>
+          <p class='mt-6 text-lg leading-relaxed text-sage-700'>
+            A short, relaxed conversation to talk about what brings you in, ask any questions and see whether we are a good fit. Choose a time below and I will confirm by email.
+          </p>
+        </div>
+
+        <ul class='mt-8 flex flex-wrap gap-3 text-sm font-medium text-sage-700'>
+          <li class='rounded-full bg-white px-4 py-2 shadow-sm'>✓ Completely free</li>
+          <li class='rounded-full bg-white px-4 py-2 shadow-sm'>✓ 15 minutes</li>
+          <li class='rounded-full bg-white px-4 py-2 shadow-sm'>✓ No commitment</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class='pb-20 md:pb-28'>
+      <div class='mx-auto max-w-6xl px-6'>
+        <!-- Booking layout -->
+        <div id='booking-layout' class='grid gap-8 lg:grid-cols-3'>
+          <form id='booking-form' class='space-y-8 lg:col-span-2'>
+            <!-- Step 1 -->
+            <fieldset class='rounded-3xl border border-sage-100 bg-white p-6 shadow-sm md:p-8'>
+              <legend class='sr-only'>Type of support</legend>
+              <div class='flex items-center gap-3'>
+                <span class='flex h-8 w-8 items-center justify-center rounded-full bg-sage-600 text-sm font-semibold text-white'>1</span>
+                <h2 class='font-serif text-xl font-medium text-sage-900'>What would you like to talk about?</h2>
+              </div>
+              <div class='mt-6 grid gap-3 sm:grid-cols-2'>
+                {types.map((t, i) => (
+                  <label class='cursor-pointer'>
+                    <input type='radio' name='type' value={t.value} checked={i === 4} class='peer sr-only' />
+                    <span class={card}>
+                      <span class='flex h-9 w-9 items-center justify-center rounded-xl bg-sage-100 text-lg'>{t.icon}</span>
+                      {t.value}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class='rounded-3xl border border-sage-100 bg-white p-6 shadow-sm md:p-8'>
+              <legend class='sr-only'>Meeting format</legend>
+              <div class='flex items-center gap-3'>
+                <span class='flex h-8 w-8 items-center justify-center rounded-full bg-sage-600 text-sm font-semibold text-white'>2</span>
+                <h2 class='font-serif text-xl font-medium text-sage-900'>How would you like to meet?</h2>
+              </div>
+              <div class='mt-6 grid gap-3 sm:grid-cols-3'>
+                {formats.map((f, i) => (
+                  <label class='cursor-pointer'>
+                    <input type='radio' name='format' value={f.value} checked={i === 0} class='peer sr-only' />
+                    <span class={card + ' flex-col !items-start !gap-1'}>
+                      <span class='text-xl'>{f.icon}</span>
+                      <span>{f.value}</span>
+                      <span class='text-xs font-normal text-sage-600'>{f.note}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class='rounded-3xl border border-sage-100 bg-white p-6 shadow-sm md:p-8'>
+              <legend class='sr-only'>Date and time</legend>
+              <div class='flex items-center gap-3'>
+                <span class='flex h-8 w-8 items-center justify-center rounded-full bg-sage-600 text-sm font-semibold text-white'>3</span>
+                <h2 class='font-serif text-xl font-medium text-sage-900'>Pick a day and time</h2>
+              </div>
+              <p class='mt-3 text-sm text-sage-600'>Consultations run Monday to Thursday, 9am to 6pm.</p>
+
+              <input type='hidden' name='date' />
+              <input type='hidden' name='time' />
+
+              <div id='date-list' class='mt-6 grid grid-cols-5 gap-2'></div>
+
+              <div class='mt-8'>
+                <h3 class='text-sm font-semibold text-sage-900'>Available times</h3>
+                <p id='time-hint' class='mt-2 text-sm text-sage-600'>Choose a day to see available times.</p>
+                <div id='time-list' class='mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4'></div>
+              </div>
+            </fieldset>
+
+            <!-- Step 4 -->
+            <fieldset class='rounded-3xl border border-sage-100 bg-white p-6 shadow-sm md:p-8'>
+              <legend class='sr-only'>Your details</legend>
+              <div class='flex items-center gap-3'>
+                <span class='flex h-8 w-8 items-center justify-center rounded-full bg-sage-600 text-sm font-semibold text-white'>4</span>
+                <h2 class='font-serif text-xl font-medium text-sage-900'>Your details</h2>
+              </div>
+
+              <div class='mt-6 grid gap-4 sm:grid-cols-2'>
+                <div>
+                  <label for='name' class='mb-1.5 block text-sm font-medium text-sage-900'>Full name *</label>
+                  <input id='name' name='name' type='text' required autocomplete='name' placeholder='Jane Doe' class={field} />
+                </div>
+                <div>
+                  <label for='phone' class='mb-1.5 block text-sm font-medium text-sage-900'>Phone *</label>
+                  <input id='phone' name='phone' type='tel' required autocomplete='tel' placeholder='(555) 000-0000' class={field} />
+                </div>
+                <div class='sm:col-span-2'>
+                  <label for='email' class='mb-1.5 block text-sm font-medium text-sage-900'>Email *</label>
+                  <input id='email' name='email' type='email' required autocomplete='email' placeholder='you@example.com' class={field} />
+                </div>
+                <div class='sm:col-span-2'>
+                  <label for='notes' class='mb-1.5 block text-sm font-medium text-sage-900'>Anything you would like me to know? <span class='font-normal text-sage-600'>(optional)</span></label>
+                  <textarea id='notes' name='notes' rows='4' placeholder='Share as much or as little as you like.' class={field + ' resize-none'}></textarea>
+                </div>
+              </div>
+
+              <div class='mt-6 space-y-3 text-sm text-sage-700'>
+                <label class='flex items-start gap-3'>
+                  <input type='checkbox' name='reminders' checked class='mt-0.5 h-4 w-4 rounded border-sage-300 text-sage-600 focus:ring-sage-400' />
+                  <span>Send me a reminder before my appointment.</span>
+                </label>
+                <label class='flex items-start gap-3'>
+                  <input type='checkbox' name='consent' required class='mt-0.5 h-4 w-4 rounded border-sage-300 text-sage-600 focus:ring-sage-400' />
+                  <span>I understand this form is not for emergencies and that my information is kept private and confidential. *</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id='booking-error' class='hidden rounded-2xl border border-clay-400 bg-clay-400/10 px-5 py-4 text-sm text-clay-600' role='alert'>
+              Please choose a day and a time for your consultation.
+            </div>
+
+            <button
+              type='submit'
+              class='w-full rounded-full bg-sage-600 px-8 py-4 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-sage-400/40'
+            >
+              Confirm my consultation
+            </button>
+          </form>
+
+          <!-- Summary sidebar -->
+          <aside class='lg:col-span-1'>
+            <div class='space-y-6 lg:sticky lg:top-28'>
+              <div class='overflow-hidden rounded-3xl bg-gradient-to-br from-sage-600 to-sage-800 p-7 text-white shadow-xl'>
+                <p class='text-xs font-semibold uppercase tracking-widest text-sand-300'>Your booking</p>
+                <h2 class='mt-2 font-serif text-2xl font-medium'>Free consultation</h2>
+                <p class='mt-1 text-sm text-sage-200'>15 minutes with Maya Collins, PsyD</p>
+
+                <dl class='mt-6 space-y-4 border-t border-white/20 pt-6 text-sm'>
+                  <div>
+                    <dt class='text-xs uppercase tracking-wider text-sage-300'>Topic</dt>
+                    <dd id='sum-type' class='mt-0.5 font-medium'>Not sure yet</dd>
+                  </div>
+                  <div>
+                    <dt class='text-xs uppercase tracking-wider text-sage-300'>Format</dt>
+                    <dd id='sum-format' class='mt-0.5 font-medium'>Video call</dd>
+                  </div>
+                  <div>
+                    <dt class='text-xs uppercase tracking-wider text-sage-300'>Date</dt>
+                    <dd id='sum-date' class='mt-0.5 font-medium'>Not selected yet</dd>
+                  </div>
+                  <div>
+                    <dt class='text-xs uppercase tracking-wider text-sage-300'>Time</dt>
+                    <dd id='sum-time' class='mt-0.5 font-medium'>Not selected yet</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class='rounded-3xl border border-sage-100 bg-white p-6 shadow-sm'>
+                <h3 class='font-serif text-lg font-medium text-sage-900'>What happens next?</h3>
+                <ol class='mt-4 space-y-3 text-sm text-sage-700'>
+                  <li class='flex gap-3'><span class='font-serif text-clay-500'>1.</span> You receive an email confirming your time.</li>
+                  <li class='flex gap-3'><span class='font-serif text-clay-500'>2.</span> We have a relaxed 15-minute conversation.</li>
+                  <li class='flex gap-3'><span class='font-serif text-clay-500'>3.</span> If it feels right, we book your first session.</li>
+                </ol>
+              </div>
+
+              <div class='rounded-3xl bg-sand-100 p-6 text-sm leading-relaxed text-sage-700'>
+                <strong class='text-sage-900'>Prefer to write a message?</strong>
+                <p class='mt-1'>Use the <a href='/#contact' class='font-semibold text-clay-600 underline underline-offset-4'>contact form</a> or call (555) 123-4567.</p>
+                <p class='mt-3 text-xs'>In a crisis? Call or text 988 or your local emergency number.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Confirmation -->
+        <div id='booking-success' class='mx-auto hidden max-w-2xl rounded-[2.5rem] border border-sage-100 bg-white p-8 text-center shadow-xl md:p-14'>
+          <span class='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 text-3xl'>🌿</span>
+          <h2 class='mt-6 font-serif text-3xl font-medium text-sage-900'>You are booked in, <span id='success-name'></span>.</h2>
+          <p class='mt-3 text-sage-700'>I have saved your consultation and will email a confirmation to <strong id='success-email' class='text-sage-900'></strong> shortly.</p>
+
+          <dl class='mt-8 grid gap-3 rounded-3xl bg-sand-100 p-6 text-left text-sm sm:grid-cols-2'>
+            <div>
+              <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>When</dt>
+              <dd id='success-when' class='mt-1 font-medium text-sage-900'></dd>
+            </div>
+            <div>
+              <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>Format</dt>
+              <dd id='success-format' class='mt-1 font-medium text-sage-900'></dd>
+            </div>
+            <div class='sm:col-span-2'>
+              <dt class='text-xs font-semibold uppercase tracking-wider text-sage-600'>Topic</dt>
+              <dd id='success-type' class='mt-1 font-medium text-sage-900'></dd>
+            </div>
+          </dl>
+
+          <div class='mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row'>
+            <button id='download-ics' type='button' class='inline-flex items-center justify-center rounded-full bg-sage-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-sage-700'>
+              Add to calendar
+            </button>
+            <a href='/' class='inline-flex items-center justify-center rounded-full border border-sage-300 px-7 py-3.5 text-sm font-semibold text-sage-800 transition hover:bg-sage-100'>
+              Back to home
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const form = document.getElementById('booking-form') as HTMLFormElement;
+    const layout = document.getElementById('booking-layout') as HTMLElement;
+    const success = document.getElementById('booking-success') as HTMLElement;
+    const dateList = document.getElementById('date-list') as HTMLElement;
+    const timeList = document.getElementById('time-list') as HTMLElement;
+    const timeHint = document.getElementById('time-hint') as HTMLElement;
+    const errorBox = document.getElementById('booking-error') as HTMLElement;
+    const dateInput = form.elements.namedItem('date') as HTMLInputElement;
+    const timeInput = form.elements.namedItem('time') as HTMLInputElement;
+
+    const slots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const parseIso = (s: string) => {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    };
+    const prettyDate = (s: string) =>
+      parseIso(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const setText = (id: string, text: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    const checked = (name: string) =>
+      (form.querySelector(`input[name='${name}']:checked`) as HTMLInputElement | null)?.value ?? '';
+
+    const updateSummary = () => {
+      setText('sum-type', checked('type'));
+      setText('sum-format', checked('format'));
+      setText('sum-date', dateInput.value ? prettyDate(dateInput.value) : 'Not selected yet');
+      setText('sum-time', timeInput.value || 'Not selected yet');
+    };
+
+    // Build the next 10 available days (Mon to Thu)
+    const days: Date[] = [];
+    const cursor = new Date();
+    cursor.setHours(0, 0, 0, 0);
+    cursor.setDate(cursor.getDate() + 1);
+    while (days.length < 10) {
+      const dow = cursor.getDay();
+      if (dow >= 1 && dow <= 4) days.push(new Date(cursor));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
+    const baseBtn =
+      'rounded-2xl border border-sage-200 bg-white text-sage-800 transition hover:border-sage-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 data-[selected=true]:border-clay-500 data-[selected=true]:bg-clay-500 data-[selected=true]:text-white';
+
+    const renderTimes = (dateStr: string) => {
+      const day = parseIso(dateStr);
+      timeList.innerHTML = '';
+      timeInput.value = '';
+      timeHint.textContent = 'Times shown in your local time zone.';
+      slots.forEach((slot, index) => {
+        const taken = (day.getDate() + index) % 4 === 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = slot;
+        btn.disabled = taken;
+        btn.dataset.selected = 'false';
+        btn.className =
+          baseBtn + ' px-3 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:border-sand-200 disabled:bg-sand-100 disabled:text-sage-400 disabled:line-through';
+        btn.addEventListener('click', () => {
+          timeList.querySelectorAll('button').forEach((b) => ((b as HTMLElement).dataset.selected = 'false'));
+          btn.dataset.selected = 'true';
+          timeInput.value = slot;
+          errorBox.classList.add('hidden');
+          updateSummary();
+        });
+        timeList.appendChild(btn);
+      });
+      updateSummary();
+    };
+
+    days.forEach((day) => {
+      const value = iso(day);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.selected = 'false';
+      btn.setAttribute('aria-label', prettyDate(value));
+      btn.className = baseBtn + ' flex flex-col items-center px-2 py-3 text-center';
+      btn.innerHTML = `<span class='text-xs uppercase tracking-wide opacity-70'>${day.toLocaleDateString('en-US', { weekday: 'short' })}</span><span class='font-serif text-2xl font-medium leading-tight'>${day.getDate()}</span><span class='text-xs opacity-70'>${day.toLocaleDateString('en-US', { month: 'short' })}</span>`;
+      btn.addEventListener('click', () => {
+        dateList.querySelectorAll('button').forEach((b) => ((b as HTMLElement).dataset.selected = 'false'));
+        btn.dataset.selected = 'true';
+        dateInput.value = value;
+        renderTimes(value);
+      });
+      dateList.appendChild(btn);
+    });
+
+    form.querySelectorAll('input[type=radio]').forEach((input) => input.addEventListener('change', updateSummary));
+    updateSummary();
+
+    const to24 = (t: string): [number, number] => {
+      const [hm, ap] = t.split(' ');
+      const [h, m] = hm.split(':').map(Number);
+      let hour = h;
+      if (ap === 'PM' && h !== 12) hour += 12;
+      if (ap === 'AM' && h === 12) hour = 0;
+      return [hour, m];
+    };
+    const fmtIcs = (d: Date) =>
+      `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+    let booking = { date: '', time: '', format: '' };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!dateInput.value || !timeInput.value) {
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const data = new FormData(form);
+      const fullName = String(data.get('name') || '').trim();
+      booking = { date: dateInput.value, time: timeInput.value, format: checked('format') };
+
+      setText('success-name', fullName.split(' ')[0] || 'friend');
+      setText('success-email', String(data.get('email') || ''));
+      setText('success-when', `${prettyDate(booking.date)} at ${booking.time}`);
+      setText('success-format', booking.format);
+      setText('success-type', checked('type'));
+
+      layout.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('download-ics')?.addEventListener('click', () => {
+      const [h, m] = to24(booking.time);
+      const day = parseIso(booking.date);
+      const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+      const end = new Date(start.getTime() + 15 * 60000);
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Maya Collins PsyD//Consultation//EN',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@mayacollinstherapy.com`,
+        `DTSTAMP:${fmtIcs(new Date())}`,
+        `DTSTART:${fmtIcs(start)}`,
+        `DTEND:${fmtIcs(end)}`,
+        'SUMMARY:Free consultation with Maya Collins, PsyD',
+        `DESCRIPTION:${booking.format} consultation`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'consultation.ics';
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</Layout>
